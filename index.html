@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Traditional Maori medicines | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Reading panel (left) */
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        /* Quiz panel (right) */
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header span {
+            font-weight: 700;
+            color: #1f5068;
+            font-size: 0.85rem;
+        }
+        .brand-header a {
+            color: #1f5068;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+        }
+
+        /* Quiz card style */
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        .notes-structure {
+            font-size: 0.8rem;
+            line-height: 1.65;
+        }
+        .notes-structure h3 {
+            font-size: 0.85rem;
+            margin: 16px 0 8px;
+            color: #1f5068;
+        }
+        .notes-structure ul {
+            margin-left: 1.5rem;
+            list-style: none;
+        }
+        .notes-structure li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .blank-input {
+            display: inline-block;
+            width: 130px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .blank-input input {
+            width: 100%;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .blank-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .blank-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+        .sub-bullet {
+            margin-left: 2rem;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (clean, no highlights, no vocab table) -->
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <span>IELTS VĂN THẮNG - Academic Hub</span>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook"></i> facebook.com/nvtielts</a>
+        </div>
+        <h1><i class="fas fa-leaf"></i> TRADITIONAL MAORI MEDICINES</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 1-13</span>
+        </div>
+
+        <!-- Reading passage content – plain text, no embedded highlights or vocabulary table -->
+        <p>The Maori are the indigenous people of the islands of New Zealand. Their traditional medicine, which is believed to date back as far as the 13th century, was a system of healing that was passed down through the generations orally. It comprised diverse practices and placed an emphasis on the spiritual dimension of health. Its practice included remedies made from herbs, and physical therapies such as massage to relieve discomfort in the muscles and bones.</p>
+        <p>Maori systems for treating illness were well developed before European arrived in New Zealand in the late 1700s: they had quite detailed knowledge of anatomy and recognition of the healing properties of various plants. When Europeans first visited New Zealand, the average age of death for Maori adults was around 30. However, apart from this, the people were fit and healthy, and troubled by few diseases.</p>
+        <p>Illness was often seen as spiritually based. Maori saw themselves as guardians of the earth, and the focus of their existence was to remain at one with the natural and supernatural world. Rather than a medical problem, sickness was often viewed as a symptom of disharmony with nature.</p>
+        <p>In Maori culture, illnesses were divided into diseases of the gods (mate atua) and physical diseases (mate tangata). Diseases sent by the gods were often attributed to attacks by evil spirits, because the person had broken a religious rule. For instance, for Maori, places where people had died, or places where their ancestors were buried were sacred, so if someone took food from a river where someone had died, or took a stick from a tree that had held their ancestor's bones and placed it on a cooking fire, it was believed that the gods could punish them for their disrespectful acts by making them sick.</p>
+        <p>More than 200 plants were used medicinally by Maori. The leaves of the flax plant were used to treat skin infections and food poisoning, and the hard part of the leaf was also used as a splint or brace for broken bones and injured backs. Flax fibers were used along with a sharpened stick to sew up bad cuts. The bark and leaves of the pepper tree were used to heal cuts, wounds and stomach pain. People who had toothache were instructed to chew the leaves of this same tree, and this was found to be of considerable benefit. The pepper tree was also used in vapor baths to treat people with painful joints.</p>
+        <p>Colonization by Europeans in the 1800s had a significant effect on traditional Maori healing. Europeans brought many new diseases with them which Maori healers had limited ability to combat. Though Western medicine was also relatively ineffectual at the time, this failure still strongly affected Maori confidence in their healers. Some western missionaries attributed the spread of disease to the fact the Maori did not believe in Christianity, and as Maori healers appeared powerless, many Maori accepted this explanation and turned to Christianity. Over time the schools of higher learning which trained healers started to close and the tradition of the Maori healer declined.</p>
+        <p>From the late 20th century, there was renewed Maori interest in their traditional medicine. This was due to several factors. There was a resurgence of all aspects of Maori culture in New Zealand. Furthermore, people started to be less trusting of Western medicine – statistics from the 1970s came out revealing that Maori health continued to be poorer than that of other New Zealanders. There were also problems with access to health care for Maori. Additionally, there is still a perceived lack of a spiritual dimension in Western health services today.</p>
+        <p>Although Maori today largely accept Western concepts of health and illness, and use the mainstream health system, there is significant demand for traditional medicine. This is true for unusual illnesses, or those that fail to respond to standard medical treatment, but also for common ailments such as the cold and influenza.</p>
+        <p>Today's healers differ significantly from those of old times. Training is highly variable, usually informal, and often less tribally bound than the rigorous education of the traditional houses of higher learning. Many modern healers work in urban clinics, some alongside mainstream health professionals. They experiment, incorporating knowledge from Western and other medical systems. As a result, their modern day work has no standard system of diagnosis or widespread agreement about treatments. Despite this, many healers are recognized as having knowledge and ability that has been passed down from their ancestors. The Maori language is also seen as important by many of those receiving treatment.</p>
+    </div>
+
+    <!-- RIGHT: IELTS READING COMPREHENSION QUIZ (True/False/NG + Notes Completion) -->
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========= CORRECT ANSWERS (based on passage) ==========
+    const correctAnswers = {
+        // True/False/Not Given (Q1-Q6)
+        q1: "FALSE",    // learned through written texts? → oral tradition
+        q2: "NOT GIVEN", // Europeans surprised by lifespan? no info
+        q3: "NOT GIVEN", // diseases of gods more serious? no comparison
+        q4: "TRUE",      // pepper tree leaves used for toothache
+        q5: "TRUE",      // Western religion contributed to decline
+        q6: "FALSE",     // modern healers same conclusion? → no standard system
+        
+        // Notes completion (Q7-Q13) - ONE WORD ONLY
+        q7: "rule",       // disobeying a spiritual rule
+        q8: "river",      // eating food from sacred river
+        q9: "confidence", // lost confidence in healers
+        q10: "schools",   // schools of higher learning shut down
+        q11: "statistics",// published statistics showed poorer health
+        q12: "clinics",   // work in urban clinics
+        q13: "language"   // Maori language important to patients
+    };
+
+    // User state
+    let userAnswers = {
+        q1:"", q2:"", q3:"", q4:"", q5:"", q6:"",
+        q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+    };
+    let submitted = false;
+
+    // Helper: check answer correctness (case-insensitive, trim)
+    function isAnswerCorrect(qId, userVal) {
+        if (qId === 'q7' || qId === 'q8' || qId === 'q9' || qId === 'q10' || qId === 'q11' || qId === 'q12' || qId === 'q13') {
+            // notes: one word only, case-insensitive
+            let normalized = userVal.trim().toLowerCase();
+            let correct = correctAnswers[qId].toLowerCase();
+            return normalized === correct;
+        }
+        // True/False/NG exact match (case-sensitive for TRUE/FALSE/NOT GIVEN but stored as uppercase)
+        return userVal === correctAnswers[qId];
+    }
+
+    // Explanation texts
+    function getExplanation(questionNum, userVal, correctVal) {
+        const explanations = {
+            1: "Paragraph 1: 'passed down through the generations orally' → not written texts. Answer: FALSE.",
+            2: "Paragraph 2 mentions average death age ~30 but no reaction of Europeans → NOT GIVEN.",
+            3: "Paragraph 4 divides diseases into mate atua and mate tangata, but no comparison of seriousness → NOT GIVEN.",
+            4: "Paragraph 5: 'People who had toothache were instructed to chew the leaves of this same tree (pepper tree)' → TRUE.",
+            5: "Paragraph 6: missionaries said disease spread because Maori didn't believe in Christianity → many turned to Christianity, traditional medicine declined → TRUE.",
+            6: "Last paragraph: 'no standard system of diagnosis or widespread agreement about treatments' → FALSE.",
+            7: "Paragraph 4: 'broken a religious rule' → 'rule' is the one-word answer.",
+            8: "Paragraph 4: 'took food from a river where someone had died' → sacred river → 'river'.",
+            9: "Paragraph 6: 'affected Maori confidence in their healers' → 'confidence'.",
+            10: "Paragraph 6: 'the schools of higher learning which trained healers started to close' → 'schools'.",
+            11: "Paragraph 7: 'statistics from the 1970s came out revealing that Maori health continued to be poorer' → 'statistics'.",
+            12: "Last paragraph: 'Many modern healers work in urban clinics' → 'clinics'.",
+            13: "Last paragraph: 'The Maori language is also seen as important by many of those receiving treatment' → 'language'."
+        };
+        return explanations[questionNum] || "Refer to the relevant part of the passage.";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // Build True/False/Not Given (Questions 1-6) with full IELTS instruction
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 1–6</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in Reading Passage?<br><br>
+                In boxes <strong>1-6</strong> on your answer sheet, write<br><br>
+                <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+                <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> &nbsp; if there is no information on this
+            </div>`;
+        
+        const tfStatements = {
+            1: "Early Maori healers learned their skills through studying written texts.",
+            2: "The first Europeans in New Zealand were surprised by how long the Maori lived.",
+            3: "Diseases of the gods were believed to be more serious than physical diseases.",
+            4: "The leaves of the pepper tree were used to treat toothache.",
+            5: "Western religion was one reason why traditional Maori medicine became less popular.",
+            6: "Modern day Maori healers often reach the same conclusion about the type of treatment which is best."
+        };
+        
+        for (let i = 1; i <= 6; i++) {
+            const qKey = `q${i}`;
+            const selected = userAnswers[qKey] || "";
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+
+        // Build Notes Completion (Questions 7-13) ONE WORD ONLY
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 7–13</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br><br>
+                Write your answers in boxes <strong>7-13</strong> on your answer sheet.
+            </div>
+            <div class="notes-structure">
+                <h3>A short history of Maori healing</h3>
+                <h3>Pre-European arrival</h3>
+                <ul>
+                    <li>• Maori were using plant based remedies, as well as treatment including massage</li>
+                    <li>• Diseases sent from the gods were thought to be caused by disobeying a spiritual <span class="blank-input"><input type="text" id="inp-7" placeholder="7" ${submitted ? 'disabled' : ''} value="${userAnswers.q7}"></span></li>
+                    <li>• Sickness could be attributed to eating food from a sacred <span class="blank-input"><input type="text" id="inp-8" placeholder="8" ${submitted ? 'disabled' : ''} value="${userAnswers.q8}"></span> or burning sacred wood</li>
+                </ul>
+                <h3>After European arrival</h3>
+                <ul><li><strong>1800s</strong></li>
+                <li>• The inability of Maori healers to cure new diseases meant the Maori people lost <span class="blank-input"><input type="text" id="inp-9" placeholder="9" ${submitted ? 'disabled' : ''} value="${userAnswers.q9}"></span> in them.</li>
+                <li>• Eventually the <span class="blank-input"><input type="text" id="inp-10" placeholder="10" ${submitted ? 'disabled' : ''} value="${userAnswers.q10}"></span> for Maori healing began shutting down</li>
+                <li><strong>1970s</strong></li>
+                <li>• Published <span class="blank-input"><input type="text" id="inp-11" placeholder="11" ${submitted ? 'disabled' : ''} value="${userAnswers.q11}"></span> showed that Maori were not as healthy as Europeans</li>
+                <li><strong>2000s</strong></li>
+                <li>• Maori healers can be seen working with Western doctors in <span class="blank-input"><input type="text" id="inp-12" placeholder="12" ${submitted ? 'disabled' : ''} value="${userAnswers.q12}"></span> in cities</li>
+                <li>• Many patients appreciate the fact that the Maori <span class="blank-input"><input type="text" id="inp-13" placeholder="13" ${submitted ? 'disabled' : ''} value="${userAnswers.q13}"></span> is used by healers</li>
+                </ul>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+        
+        container.innerHTML = tfHtml + notesHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        if (!submitted) {
+            // Bind note inputs (7-13)
+            for (let i = 7; i <= 13; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        userAnswers[`q${i}`] = e.target.value.trim().toLowerCase();
+                    });
+                }
+            }
+            // Bind TF radio buttons (1-6)
+            for (let i = 1; i <= 6; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(r => {
+                    r.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            // Bind submit button
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz(); // show results if already submitted after reset
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+        
+        // Score True/False/NG (Q1-Q6)
+        for (let i = 1; i <= 6; i++) {
+            const qid = `q${i}`;
+            if (isAnswerCorrect(qid, userAnswers[qid])) score++;
+        }
+        // Score notes (Q7-Q13)
+        for (let i = 7; i <= 13; i++) {
+            const qid = `q${i}`;
+            if (isAnswerCorrect(qid, userAnswers[qid])) score++;
+        }
+        
+        // Show explanations for True/False/Not Given (1-6)
+        for (let i = 1; i <= 6; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "not selected";
+                const correctVal = correctAnswers[`q${i}`];
+                const isCorrect = (userVal === correctVal);
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} | Correct answer: ${correctVal}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, userVal, correctVal)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // Show explanations for notes (7-13)
+        let notesExpl = `<strong>📝 Notes (7–13) results:</strong><br>`;
+        for (let i = 7; i <= 13; i++) {
+            const qid = `q${i}`;
+            const userVal = userAnswers[qid] || "(blank)";
+            const correctVal = correctAnswers[qid];
+            const ok = isAnswerCorrect(qid, userAnswers[qid]);
+            notesExpl += `<div><strong>${i}.</strong> Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Correct answer: "${correctVal}")</div>`;
+            notesExpl += `<div class="word-detail">💡 ${getExplanation(i, userVal, correctVal)}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes');
+        if (notesExpDiv) {
+            notesExpDiv.innerHTML = notesExpl;
+            notesExpDiv.classList.add('show');
+        }
+        
+        // Update score display
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+        
+        // Disable all inputs except reset button
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q1:"", q2:"", q3:"", q4:"", q5:"", q6:"",
+            q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
